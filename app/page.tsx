@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 const projects = [
   { number: "01", name: "QR Menu SaaS", type: "Personal project · Multi-tenant SaaS platform", description: "A digital menu platform for restaurants, with invite-only accounts, an owner dashboard, isolated restaurant data, public menus, QR code generation, and password reset.", stack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Vitest"], href: "https://github.com/Abdallah-Khoder/qr-menu-saas" },
-  { number: "02", name: "SkillProof", type: "Team project · Full-stack platform", description: "A platform that helps developers present project evidence and allows recruiters to evaluate practical skills through structured rubrics.", stack: ["Next.js", "TypeScript", "Node.js", "PostgreSQL", "Prisma"], href: "https://github.com/AbdullahBe11/techtalks-skillproof" },
+  { number: "02", name: "SkillProof", type: "Team project · Full-stack platform", description: "A platform that helps developers present project evidence and allows recruiters to evaluate practical skills through structured rubrics.", stack: ["Next.js", "TypeScript", "Node.js", "PostgreSQL", "Prisma"], href: "https://github.com/AbdullahBe11/techtalks-skillproof", demoHref: "https://techtalks-skillproof.vercel.app" },
   { number: "03", name: "E-commerce Store", type: "Solo project · Full-stack application", description: "An e-commerce application with a React frontend and Django REST API, including token-based authentication.", stack: ["React", "Django", "DRF", "SQLite"], href: "https://github.com/Abdallah-Khoder/CodeAlpha_E-commerceStore" },
   { number: "04", name: "Vibely", type: "Solo project · Full-stack application", description: "A project built independently, connecting a React interface to a Django REST Framework backend.", stack: ["React", "Django", "DRF", "SQLite", "Pillow"], href: "https://github.com/Abdallah-Khoder" },
   { number: "05", name: "Contact Manager", type: "Java desktop application", description: "A contact management application structured with MVC and the Observer design pattern.", stack: ["Java", "OOP", "MVC", "Observer Pattern"], href: "https://github.com/Abdallah-Khoder/ContactManager" }
@@ -70,7 +70,7 @@ export default function Home() {
         <div className="reveal"><div className="section-heading"><span>02</span><h2>Projects</h2></div><p className="section-intro">A few projects I&apos;ve worked on.</p></div>
         <div className="project-grid">{projects.map((p, i) => <article className="project-card reveal" style={{ transitionDelay: (i * 90) + "ms" }} key={p.number}>
           <p className="project-type">{p.type}</p><h3>{p.name}</h3><p className="project-description">{p.description}</p>
-          <div className="tags">{p.stack.map((item) => <span key={item}>{item}</span>)}</div><a className="project-link" href={p.href} target="_blank" rel="noreferrer">View on GitHub ↗</a>
+          <div className="tags">{p.stack.map((item) => <span key={item}>{item}</span>)}</div><div className="project-links"><a className="project-link" href={p.href} target="_blank" rel="noreferrer">View on GitHub ↗</a>{p.demoHref && <a className="project-link" href={p.demoHref} target="_blank" rel="noreferrer">Live app ↗</a>}</div>
         </article>)}</div>
       </div></section>
       <section className="section wrap" id="skills"><div className="reveal">
